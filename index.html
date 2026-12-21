@@ -311,6 +311,11 @@ addEventListener('scroll',zip,{passive:true});addEventListener('resize',zip);add
 function size(){max=Math.max(0,tr.scrollWidth-innerWidth);sec.style.height=(innerHeight+max*1.15)+'px';window.ScrollTrigger&&ScrollTrigger.refresh()}
 function tick(){const r=sec.getBoundingClientRect(),run=r.height-innerHeight,p=run>0?Math.min(1,Math.max(0,-r.top/run)):0;x+=(p*max-x)*.14;tr.style.transform='translate3d('+(-x)+'px,0,0)';bar.style.transform='scaleX('+p+')';
  const c=innerWidth/2;P.forEach(e=>{const b=e.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-c)/innerWidth;e.style.filter="brightness("+(d<.36?1:Math.max(.35,1-(d-.36)*2)).toFixed(3)+")"});requestAnimationFrame(tick)}
+const stg=sec.querySelector('.st-stage');stg.style.touchAction='pan-y pinch-zoom';const ratio=()=>(sec.offsetHeight-innerHeight)/Math.max(1,max);
+ const inView=()=>{const r=sec.getBoundingClientRect();return r.top<=4&&r.bottom>=innerHeight-4};
+ stg.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&inView()){e.preventDefault();scrollBy(0,e.deltaX*ratio())}},{passive:false});
+ let tx=0,ty=0,lk=null;stg.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;lk=null},{passive:true});
+ stg.addEventListener('touchmove',e=>{const t=e.touches[0],dx=tx-t.clientX,dy=ty-t.clientY;if(!lk&&(Math.abs(dx)>6||Math.abs(dy)>6))lk=Math.abs(dx)>Math.abs(dy)?'x':'y';if(lk==='x'){e.preventDefault();scrollBy(0,dx*ratio());tx=t.clientX;ty=t.clientY}},{passive:false});
 addEventListener('resize',size);addEventListener('load',size);size();tick()})();
 </script>
 </body>
