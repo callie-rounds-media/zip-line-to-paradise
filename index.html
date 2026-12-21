@@ -157,6 +157,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
  #close{align-items:flex-end}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none;filter:none}}
+@media (max-width:640px){#hero .bg{overflow:hidden}}
 
 #hook .inner{display:block}#hook .inner>*{max-width:430px}#hook .lead{margin-top:28px}
 #hook .shade{background:linear-gradient(90deg,rgba(5,5,7,.9) 0%,rgba(5,5,7,.74) 28%,rgba(5,5,7,0) 56%)}
@@ -175,11 +176,26 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 #rider:after{content:"";position:absolute;left:7px;top:16px;width:2px;height:34px;background:rgba(255,255,255,.7)}
 #rider.drop:after{opacity:0}
 #sky:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,10,16,.7) 28%,rgba(4,10,16,.1))}
-#hero,#hook,#concept,#beat,#addon,#close{background:var(--ink)}#lead,#gets,#time,#invest,#addon{z-index:1}#lead,#gets,#time,#invest{background:none!important}.slide{z-index:1}
+#hero,#hook,#concept,#beat,#addon,#close{background:var(--ink)}#lead,#gets,#time,#invest,#addon,#party{z-index:1}#lead,#gets,#time,#invest{background:none!important}.slide{z-index:1}
 #lead,#gets,#time,#invest{--mute:rgba(255,255,255,.84)}.card{background:rgba(5,16,22,.84)}.track:before{background:rgba(255,255,255,.4)}
 #addon .tag{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:7px 14px;margin-bottom:22px}
 @media (min-width:641px){#hero{align-items:flex-end}#hero .inner{padding-bottom:84px}#hero h1{font-size:clamp(48px,5.4vw,84px)}#hero .shade{background:linear-gradient(20deg,rgba(5,5,7,.72) 0%,rgba(5,5,7,.3) 30%,rgba(5,5,7,0) 50%)}}
-@media (max-width:640px){#sky:after{background:rgba(4,10,16,.4)}#addon{min-height:0;padding-top:76px;padding-bottom:76px}}#hero .who{font-size:clamp(20px,2.2vw,32px);font-weight:300;letter-spacing:-.01em;margin-top:26px}
+@media (max-width:640px){#sky:after{background:rgba(4,10,16,.4)}#addon{min-height:0;padding-top:76px;padding-bottom:76px}}
+#steps,.feat{min-height:0;padding-top:96px;padding-bottom:96px;z-index:1;background:none!important}
+#steps .lead,.feat .lead{max-width:640px;margin-top:22px}
+.steps{display:flex;flex-direction:column;gap:56px;margin-top:56px}
+.step{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center}
+.step:nth-child(even) figure{order:2}
+.step figure,.duo figure{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:3/2;background:#111}
+.step img,.duo img{width:100%;height:100%;object-fit:cover;display:block}
+.step em{display:block;font-style:normal;font-size:14px;letter-spacing:.16em;color:var(--red);margin-bottom:14px}
+.step b{display:block;font-weight:300;font-size:clamp(28px,2.6vw,42px);letter-spacing:-.03em;line-height:1.08;margin-bottom:14px}
+.step p{font-size:17px;line-height:1.5;color:rgba(255,255,255,.86);max-width:440px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
+.feat .cards{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.feat .cards{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){#steps,.feat{padding-top:76px;padding-bottom:76px}.steps{gap:34px;margin-top:34px}.step{grid-template-columns:1fr;gap:16px}.step:nth-child(even) figure{order:0}.step figure,.duo figure{border-radius:16px}.step b{font-size:26px;margin-bottom:8px}.step p{font-size:15px}.duo{grid-template-columns:1fr;gap:10px;margin-top:28px}}
+#hero .who{font-size:clamp(20px,2.2vw,32px);font-weight:300;letter-spacing:-.01em;margin-top:26px}
 </style>
 </head>
 <body>
@@ -194,7 +210,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 </section>
 
 <section class="slide half" id="hook">
-  <div class="frame"><div class="bg zoom"><img src="assets/hook.jpg" alt="Concept render: Salah BASE jumping off the zip line above the cliffs of Butterfly Valley"></div><div class="shade"></div></div>
+  <div class="frame"><div class="bg zoom"><img src="assets/hook.jpg" alt="Concept render: Salah riding the zip line between two Vavada paragliders above Butterfly Valley"></div><div class="shade"></div></div>
   <div class="inner"><h2 class="r">A zip line between two paragliders, <span class="grad">and a BASE jump off it.</span></h2><p class="lead r d2">Salah zips across a cable strung between two paragliders over Butterfly Valley in Turkey, lets go, and BASE jumps into the canyon.</p></div>
 </section>
 
@@ -212,7 +228,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
   <div class="r d2"><p class="lead">Butterfly Valley's hidden beach is closed in by sheer cliffs, and the only way out is by boat. So the boat is the party: a sunset Vavada DJ foam party on a traditional Turkish gulet, straight from the landing.</p></div></div>
 </section>
 
-
+<section class="slide" id="steps"><div class="inner"><div class="eyebrow r">How it plays out</div><h2 class="r d1">From the mountain <span class="grad">to the party.</span></h2><div class="steps"><div class="step r"><figure><img src="assets/launch.jpg" alt="Concept render: Salah clipping onto the cable between two Vavada paragliders on the launch slope" loading="lazy"></figure><div><em>01</em><b>Takeoff from Babadağ</b><p>Two paragliders launch side by side from the top of Babadağ, 1,900 metres above Ölüdeniz, with a steel cable strung between their harnesses. Salah is clipped onto the line between them.</p></div></div><div class="step r"><figure><img src="assets/jump.jpg" alt="Concept render: Salah dropping off the zip line into the canyon" loading="lazy"></figure><div><em>02</em><b>The jump</b><p>High over Butterfly Valley she rides the cable out over the canyon, lets go, and BASE jumps between the cliffs toward the sea.</p></div></div><div class="step r"><figure><img src="assets/pickup.jpg" alt="Concept render: Salah wading out to the Vavada gulet with her parachute in her arms" loading="lazy"></figure><div><em>03</em><b>The way out</b><p>The only way off the beach is by sea, so the Vavada gulet is already waiting in the bay to take her straight to the party.</p></div></div></div></div></section><section class="slide feat" id="party"><div class="inner"><div class="eyebrow r">The party</div><h2 class="r d1">Sunset on <span class="grad">the Vavada gulet.</span></h2><p class="lead r d2">As the sun drops behind the cliffs, the gulet becomes the party: a Vavada DJ set and a foam party on deck, anchored in the bay below the canyon Salah just flew over. Everyone who made the day happen is on board, and so is every camera.</p><div class="duo"><figure class="r d1"><img src="assets/foam.jpg" alt="Concept render: Salah dancing in the foam on the deck of the gulet at sunset" loading="lazy"></figure><figure class="r d2"><img src="assets/aerial.jpg" alt="Concept render: the gulet from above, its deck full of foam and dancing guests" loading="lazy"></figure></div><div class="cards r d2"><div class="card"><b>A Vavada DJ set</b><p>A DJ playing from a Vavada booth on deck, from golden hour into the night.</p></div><div class="card"><b>Foam on deck</b><p>Foam cannons fill the deck as the sun sets over the sea.</p></div><div class="card"><b>Vavada on every mast</b><p>Vavada flags flying from the masts, in every shot from the water and the air.</p></div><div class="card"><b>The whole crew on board</b><p>Salah, the pilots and the creator lineup, all celebrating together and all filming.</p></div></div></div></section>
 
 
 
@@ -241,7 +257,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 <section class="slide" id="addon"><div class="inner"><div class="tag r">Optional add-on</div><h2 class="r d1">VIP guests, <span class="grad">flown in.</span></h2><p class="lead r d2">Vavada can choose VIP guests, creators, influencers or talent of its choice, to be flown in for the party. More guests bring more publicity and more people talking about it, so Vavada becomes known for throwing these events.</p></div></section>
 
 <section class="slide half" id="close">
-  <div class="bg zoom"><img src="assets/close.jpg" alt="Concept render: the gulet party at sunset below the cliffs"></div><div class="shade"></div>
+  <div class="bg zoom"><img src="assets/close.jpg" alt="Bare feet dangling from the zip line high above the hidden beach"></div><div class="shade"></div>
   <div class="inner"><div class="eyebrow r">Contact</div><h2 class="r d1">Produced by<br><span class="grad">Callie Rounds.</span></h2>
   <p class="lead r d2">Project Manager</p><a class="mail r d3" href="mailto:callierounds@gmail.com">callierounds@gmail.com</a></div>
 </section>
@@ -261,7 +277,7 @@ $$('.split').forEach(el=>el.innerHTML=el.textContent.split(' ').map(w=>'<span cl
 if(window.gsap&&!reduced){gsap.registerPlugin(ScrollTrigger);
  gsap.fromTo('#hero .wx',{y:60,opacity:0},{y:0,opacity:1,stagger:.14,duration:1.1,ease:'power3.out',delay:.1});
  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}})
-  .to('#hero .bg img',{scale:1.28,transformOrigin:'72% 60%',ease:'none'},0)
+  .to('#hero .bg img',{scale:1.14,transformOrigin:innerWidth<=640?'50% 30%':'50% 30%',ease:'none'},0)
   .fromTo('#hero .ch',{y:0,rotate:0,opacity:1},{immediateRender:false,y:()=>innerHeight*.9,rotate:()=>gsap.utils.random(-70,70),opacity:0,stagger:{each:.02,from:'start'},ease:'power2.in'},.05)
   .to('#hero .duet,#hero .scrollcue',{opacity:0,duration:.2},0);
  $$('.duo img').forEach(i=>gsap.fromTo(i,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:i.parentNode,start:'top bottom',end:'bottom top',scrub:1}}));
